@@ -1,0 +1,10 @@
+<div class="demo"><label>Text A<input value="dogs chase cats"/></label><label>Text B<input value="dogs pursue cats"/></label><output aria-live="polite"></output></div>
+<script>
+const box=document.querySelector<HTMLElement>('.demo')!
+function run(){
+const [a,b]=Array.from(box.querySelectorAll('input'),i=>new Set(i.value.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]))
+const u=new Set([...a,...b]),c=[...a].filter(w=>b.has(w))
+box.querySelector('output')!.value='Shared: '+(c.join(', ')||'none')+'\nUnion: '+([...u].join(', ')||'empty')+'\nJ = '+(u.size?c.length+' / '+u.size+' ≈ '+(c.length/u.size).toFixed(3):'undefined')
+}
+box.oninput=run;run()
+</script>
